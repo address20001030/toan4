@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trò chơi ôn tập</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#17453b;color:#fff;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}button:focus-visible{outline:4px solid #ffd35c}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1100px;margin:auto;padding:20px;text-align:center}
+h1{font-size:clamp(28px,5vw,56px);margin:0 0 10px;line-height:1.2}p{font-size:clamp(16px,2vw,24px)}
+.chon{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.chon button{background:#ffd35c;color:#2b2300;font-weight:700;font-size:clamp(18px,2.4vw,28px);padding:16px 28px}
+.tren{display:flex;justify-content:space-between;gap:10px;font-size:clamp(16px,2.2vw,26px);font-weight:700}.doi{padding:8px 16px;border-radius:12px;background:#0f322a}.doi.luot{background:#ffd35c;color:#2b2300}
+.gio{height:12px;background:#0f322a;border-radius:9px;margin:16px 0;overflow:hidden}.gio i{display:block;height:100%;background:#ffd35c;width:100%}
+.hoi{background:#fff;color:#15302a;border-radius:18px;padding:clamp(18px,4vw,44px) 18px;font-size:clamp(24px,4.4vw,50px);font-weight:700;line-height:1.5}
+.da{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.da button{background:#2a6b5c;color:#fff;font-size:clamp(20px,3.2vw,38px);font-weight:700;padding:clamp(12px,2vw,24px);min-height:76px}
+.da button.dung{background:#ffd35c;color:#2b2300}.da button.sai{background:#a93226}.da button:disabled{cursor:default}
+.bao{min-height:60px;margin-top:14px;font-size:clamp(18px,2.4vw,28px);font-weight:700}.bao button{background:#fff;color:#15302a;font-weight:700;padding:10px 26px;margin-left:12px}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.1;font-size:.8em;margin:0 .12em;text-align:center}.ps b{font-weight:inherit;border-bottom:.08em solid;padding:0 .15em}.ps span{padding:0 .15em}
+</style></head><body><main id="m"></main><script>
+const D={"ten": "Tìm số trung bình cộng", "cau": [{"h": "Số trung bình cộng của 135, 134, 146 và 117 là", "d": ["133", "532", "137", "131"]}, {"h": "Số trung bình cộng của 40, 17, 41 và 2 là", "d": ["25", "100", "29", "23"]}, {"h": "Số trung bình cộng của 169, 172 và 130 là", "d": ["157", "471", "160", "155"]}, {"h": "Số trung bình cộng của 130, 121, 126 và 187 là", "d": ["141", "564", "145", "139"]}, {"h": "Số trung bình cộng của 134, 126 và 157 là", "d": ["139", "417", "142", "137"]}, {"h": "Số trung bình cộng của 94, 93, 86 và 47 là", "d": ["80", "320", "84", "78"]}, {"h": "Số trung bình cộng của 158, 154, 146 và 170 là", "d": ["157", "628", "161", "155"]}, {"h": "Số trung bình cộng của 148, 162 và 122 là", "d": ["144", "432", "147", "142"]}, {"h": "Số trung bình cộng của 168, 176 và 130 là", "d": ["158", "474", "161", "156"]}, {"h": "Số trung bình cộng của 79, 75, 92 và 102 là", "d": ["87", "348", "91", "85"]}]};
+const m=document.getElementById('m'),es=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+ve=s=>es(s).replace(/(\d+)\/(\d+)/g,'<span class="ps"><b>$1</b><span>$2</span></span>'),
+tron=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let doi,diem,k,ds,t0,h,khoa,ds4,ac;
+function tieng(ok){try{ac=ac||new(window.AudioContext||webkitAudioContext)();(ok?[523,784]:[220,165]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.13);o.stop(ac.currentTime+i*.13+.13)})}catch(e){}}
+function dau(){clearInterval(h);m.innerHTML=`<h1>${es(D.ten)}</h1><p>${Math.min(10,D.cau.length)} câu, mỗi câu 30 giây. Trả lời càng nhanh, điểm càng cao.</p><div class="chon"><button onclick="vao(1)">Chơi một mình</button><button onclick="vao(2)">Hai đội thi đấu</button></div>`}
+function vao(n){doi=n;diem=[0,0];k=0;ds=tron(D.cau).slice(0,10);if(n==2&&ds.length>1&&ds.length%2)ds.pop();cau()}
+function cau(){if(k>=ds.length)return het();const q=ds[k],l=k%doi;khoa=0;ds4=tron(q.d.map((x,i)=>({x,ok:i==0})));
+m.innerHTML=`<div class="tren">${doi==1?`<span class="doi">Điểm: ${diem[0]}</span>`:[0,1].map(i=>`<span class="doi ${i==l?'luot':''}">Đội ${i+1}: ${diem[i]}</span>`).join('')}<span class="doi">Câu ${k+1}/${ds.length}</span></div><div class="gio"><i id="g"></i></div><div class="hoi">${ve(q.h)}</div><div class="da">${ds4.map((o,i)=>`<button onclick="chon(${i})">${ve(o.x)}</button>`).join('')}</div><div class="bao" id="b" aria-live="polite"></div>`;
+t0=Date.now();clearInterval(h);h=setInterval(()=>{const c=1-(Date.now()-t0)/30000;document.getElementById('g').style.width=Math.max(0,c*100)+'%';if(c<=0)chon(-1)},200)}
+function chon(i){if(khoa)return;khoa=1;clearInterval(h);const ok=i>=0&&ds4[i].ok,c=ok?50+Math.round(50*Math.max(0,1-(Date.now()-t0)/30000)):0;diem[k%doi]+=c;tieng(ok);
+m.querySelectorAll('.da button').forEach((b,j)=>{b.disabled=true;if(ds4[j].ok)b.className='dung';else if(j==i)b.className='sai'});
+document.getElementById('b').innerHTML=(ok?`Đúng rồi! +${c}`:i<0?'Hết giờ!':'Chưa đúng, xem đáp án màu vàng.')+` <button onclick="k++;cau()">Tiếp</button>`;m.querySelector('.bao button').focus()}
+function het(){clearInterval(h);m.innerHTML=`<h1>${doi==1?`Em được ${diem[0]} điểm`:diem[0]==diem[1]?'Hai đội hòa nhau':`Đội ${diem[0]>diem[1]?1:2} thắng`}</h1>${doi==2?`<p>Đội 1: ${diem[0]} điểm. Đội 2: ${diem[1]} điểm.</p>`:''}<div class="chon"><button onclick="vao(doi)">Chơi lại</button><button onclick="dau()">Về đầu</button></div>`}
+onkeydown=e=>{if('1234'.includes(e.key)&&m.querySelector('.da')&&ds4[e.key-1])chon(e.key-1)};
+dau();if(location.hash=='#choi')vao(1);if(location.hash=='#doi')vao(2);
+</script></body></html>
